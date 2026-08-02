@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamen PrimeYield Agric Enterprise</title>
+    <!-- ADD THIS LINE FOR YOUR LOGO -->
+    <link rel="icon" type="image/x-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFP2Qp6YLi5dUiys8w_zYIZwtPbGYxneFz8b9qFoF4iN2Kwlh2-ZZtCuA&s">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   
+    <div class="auth-container">
+        
+        <!-- ================= SIGN IN FORM ================= -->
+        <form class="auth-form" id="loginForm">
+             <!-- ADDED LOGO HERE -->
+            <div class="form-logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFP2Qp6YLi5dUiys8w_zYIZwtPbGYxneFz8b9qFoF4iN2Kwlh2-ZZtCuA&s" alt="Company Logo">
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Please enter your details</p>
+            
+            <div class="input-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+            </div>
+            
+            <div class="form-actions">
+                <label class="checkbox-label">
+                    <input type="checkbox"> Remember me
+                </label>
+                <a href="#" class="auth-link">Forgot password?</a>
+            </div>
+            
+            <button type="submit" class="auth-btn">Sign In</button>
+            
+            <p class="toggle-text">Don't have an account? <span id="toSignup">Sign up</span></p>
+        </form>
+
+        <!-- ================= SIGN UP FORM ================= -->
+        <form class="auth-form hidden" id="signupForm">
+            <h2>Create Account</h2>
+            <p>Get started with your free account</p>
+            
+            <div class="input-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="input-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" placeholder="Create a password" required>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat your password" required>
+            </div>
+            
+            <div class="form-actions">
+                <label class="checkbox-label">
+                    <input type="checkbox" required> I agree to the <a href="#" class="auth-link">Terms & Conditions</a>
+                </label>
+            </div>
+            
+            <button type="submit" class="auth-btn">Sign Up</button>
+            
+            <p class="toggle-text">Already have an account? <span id="toLogin">Sign in</span></p>
+        </form>
+
+    </div>
+
+    <!-- The Javascript switcher logic -->
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const toSignupBtn = document.getElementById('toSignup');
+        const toLoginBtn = document.getElementById('toLogin');
+
+        toSignupBtn.addEventListener('click', () => {
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+        });
+
+        toLoginBtn.addEventListener('click', () => {
+            signupForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        });
+    </script>
+
+
+
+    <style>/* Reset basic styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #f0f2f5;
+}
+
+/* Container styling */
+.auth-container {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Hide helper class */
+.hidden {
+    display: none !important;
+}
+
+/* Form layout */
+.auth-form h2 {
+    color: #1a1a1a;
+    font-size: 26px;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.auth-form p {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: #333333;
+    font-size: 14px;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #00cc22;
+}
+
+/* Actions panel styling */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.checkbox-label {
+    color: #555555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.auth-link {
+    color: #00cc29;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+/* Action buttons */
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: #00cc36;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-btn:hover {
+    background: #00a305;
+}
+
+/* Toggle link text elements */
+.toggle-text {
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.toggle-text span {
+    color: #33cc00;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-text span:hover {
+    text-decoration: underline;
+}
+/* Logo container styling */
+.form-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px; /* Spacing between logo and heading */
+}
+
+/* Logo image control */
+.form-logo img {
+    width: 60px;        /* Set standard width */
+    height: 60px;       /* Set standard height */
+    object-fit: contain; /* Keeps image proportions perfect */
+    border-radius: 50%; /* Optional: Makes a square logo perfectly round */
+}
+
+</style>
+</body>
+</html>
